@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Multi Auth - Verificar código{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero__content">
+        <h1 class="hero__title">Ingresá el código</h1>
+        <p class="hero__subtitle">Te enviamos un código de {{ codigo_len }} dígitos a <strong>{{ email }}</strong>.</p>
+    </div>
+</section>
+
+<section class="search-section">
+    <div class="search-card">
+        <form action="{{ url_for('auth.login_code_verify') }}" method="POST" class="form">
+            <div class="form__group">
+                <label for="codigo" class="form__label">Código</label>
+                <input type="text" id="codigo" name="codigo" class="form__input form__input--code"
+                       inputmode="numeric" pattern="[0-9]*"
+                       minlength="{{ codigo_len }}" maxlength="{{ codigo_len }}"
+                       required autofocus autocomplete="one-time-code">
+            </div>
+
+            <div class="form__actions form__actions--single">
+                <button type="submit" class="form__btn form__btn--submit">Ingresar</button>
+            </div>
+        </form>
+
+        <p class="search-card__subtitle" style="margin-top: 1rem;">
+            ¿No te llegó? <a href="{{ url_for('auth.login_code_request') }}" class="link">Pedí otro código</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

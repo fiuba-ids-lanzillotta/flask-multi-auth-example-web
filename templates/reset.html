@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Multi Auth - Nueva contraseña{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero__content">
+        <h1 class="hero__title">Elegí una nueva contraseña</h1>
+        <p class="hero__subtitle">Vas a poder usarla a partir de ahora para iniciar sesión.</p>
+    </div>
+</section>
+
+<section class="search-section">
+    <div class="search-card">
+        <form action="{{ url_for('auth.reset', token=token) }}" method="POST" class="form">
+            <div class="form__group">
+                <label for="password" class="form__label">Nueva contraseña ({{ password_min }}-{{ password_max }} caracteres)</label>
+                <input type="password" id="password" name="password" class="form__input"
+                       minlength="{{ password_min }}" maxlength="{{ password_max }}" required autofocus>
+            </div>
+
+            <div class="form__group">
+                <label for="password2" class="form__label">Repetí la contraseña</label>
+                <input type="password" id="password2" name="password2" class="form__input"
+                       minlength="{{ password_min }}" maxlength="{{ password_max }}" required>
+            </div>
+
+            <div class="form__actions form__actions--single">
+                <button type="submit" class="form__btn form__btn--submit">Cambiar contraseña</button>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

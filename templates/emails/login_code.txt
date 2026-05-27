@@ -1,0 +1,12 @@
+Hola {{ usuario.nombre }},
+
+Recibimos una solicitud de ingreso a tu cuenta {{ usuario.email }}.
+
+Usa este codigo para iniciar sesion:
+
+    {{ codigo }}
+
+El codigo expira el {{ expira_en }} (UTC) y solo puede usarse una vez.
+Si no fuiste vos, ignora este mensaje; sin el codigo nadie puede entrar.
+
+-- Multi Auth Example

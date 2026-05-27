@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Multi Auth - Dashboard{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero__content">
+        <h1 class="hero__title">¡Hola, {{ usuario.nombre }}!</h1>
+        <p class="hero__subtitle">Iniciaste sesión correctamente.</p>
+    </div>
+</section>
+
+<section class="search-section">
+    <div class="search-card">
+        <h2>Datos de tu cuenta</h2>
+        <dl class="datalist">
+            <dt>Email</dt><dd>{{ usuario.email }}</dd>
+            <dt>Nombre</dt><dd>{{ usuario.nombre }}</dd>
+            <dt>Id</dt><dd>{{ usuario.id }}</dd>
+        </dl>
+    </div>
+</section>
+{% endblock %}

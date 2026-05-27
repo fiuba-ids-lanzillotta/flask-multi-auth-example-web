@@ -1,0 +1,4 @@
+{# Widget reCAPTCHA v2 (checkbox "No soy un robot").
+   Espera la variable 'recaptcha_site_key' en el contexto.
+   Carga el script de Google una sola vez (delegado a extra_js del template padre). #}
+<div class="g-recaptcha" data-sitekey="{{ recaptcha_site_key }}"></div>

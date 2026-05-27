@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Multi Auth - Ingresar con código{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero__content">
+        <h1 class="hero__title">Ingresá con un código</h1>
+        <p class="hero__subtitle">Te enviamos un código de un solo uso a tu email.</p>
+    </div>
+</section>
+
+<section class="search-section">
+    <div class="search-card">
+        <form action="{{ url_for('auth.login_code_request') }}" method="POST" class="form">
+            <div class="form__group">
+                <label for="email" class="form__label">Email</label>
+                <input type="email" id="email" name="email" class="form__input"
+                       placeholder="tu@email.com" required autofocus>
+            </div>
+
+            <div class="form__group">
+                {% include 'components/recaptcha.html' %}
+            </div>
+
+            <div class="form__actions form__actions--single">
+                <button type="submit" class="form__btn form__btn--submit">Enviarme el código</button>
+            </div>
+        </form>
+
+        <p class="search-card__subtitle" style="margin-top: 1rem;">
+            <a href="{{ url_for('auth.login') }}" class="link">Volver al login con password</a>
+        </p>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+{% endblock %}

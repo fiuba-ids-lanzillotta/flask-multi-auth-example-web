@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Multi Auth - Registrarme{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero__content">
+        <h1 class="hero__title">Crear cuenta</h1>
+        <p class="hero__subtitle">Completá tus datos para registrarte.</p>
+    </div>
+</section>
+
+<section class="search-section">
+    <div class="search-card">
+        <form action="{{ url_for('auth.register') }}" method="POST" class="form">
+            <div class="form__group">
+                <label for="email" class="form__label">Email</label>
+                <input type="email" id="email" name="email" class="form__input"
+                       placeholder="tu@email.com" required autofocus>
+            </div>
+
+            <div class="form__group">
+                <label for="nombre" class="form__label">Nombre</label>
+                <input type="text" id="nombre" name="nombre" class="form__input"
+                       placeholder="Tu nombre" required maxlength="100">
+            </div>
+
+            <div class="form__group">
+                <label for="password" class="form__label">Password ({{ password_min }}-{{ password_max }} caracteres)</label>
+                <input type="password" id="password" name="password" class="form__input"
+                       minlength="{{ password_min }}" maxlength="{{ password_max }}" required>
+            </div>
+
+            <div class="form__group">
+                {% include 'components/recaptcha.html' %}
+            </div>
+
+            <div class="form__actions form__actions--single">
+                <button type="submit" class="form__btn form__btn--submit">Crear cuenta</button>
+            </div>
+        </form>
+
+        <p class="search-card__subtitle" style="margin-top: 1rem;">
+            ¿Ya tenés cuenta? <a href="{{ url_for('auth.login') }}" class="link">Iniciá sesión</a>
+        </p>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+{% endblock %}
