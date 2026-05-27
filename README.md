@@ -69,9 +69,13 @@ flask-multi-auth-example-web/
 │   ├── dashboard.html
 │   └── emails/
 │       ├── _base.html                  # Layout HTML de emails (CSS inline)
-│       ├── password_reset.html
+│       ├── welcome.html                # Bienvenida tras registro
+│       ├── welcome.txt
+│       ├── password_reset.html         # Link para resetear el password
 │       ├── password_reset.txt
-│       ├── login_code.html
+│       ├── password_changed.html       # Aviso tras cambio efectivo de password
+│       ├── password_changed.txt
+│       ├── login_code.html             # Codigo OTP para login passwordless
 │       └── login_code.txt
 └── static/
     └── css/styles.css                  # Estilos del sitio
@@ -204,12 +208,16 @@ El proyecto usa **Flask-Mail** con SMTP configurado por variables de entorno. Ca
 - `templates/emails/<nombre>.html` — version HTML, hereda de `_base.html` que define el layout con **CSS inline** (cabecera con gradiente, tarjeta, footer) compatible con Gmail, Outlook, etc.
 - `templates/emails/<nombre>.txt` — version texto plano para clientes que no muestran HTML.
 
-`services/mailer.py` renderiza ambos templates con `render_template`, los mete en un `Message` de Flask-Mail y envia. Hoy hay dos emails:
+`services/mailer.py` renderiza ambos templates con `render_template`, los mete en un `Message` de Flask-Mail y envia. Hoy hay cuatro emails:
 
 | Email                | Trigger                                | Templates                                  |
 |----------------------|----------------------------------------|--------------------------------------------|
+| Bienvenida           | POST `/register` exitoso               | `emails/welcome.html` + `.txt`             |
 | Reset de password    | POST `/forgot` exitoso                 | `emails/password_reset.html` + `.txt`      |
+| Password cambiado    | POST `/reset/<token>` exitoso          | `emails/password_changed.html` + `.txt`    |
 | Codigo de login      | POST `/login/code` exitoso             | `emails/login_code.html` + `.txt`          |
+
+> Los emails de **bienvenida** y **password cambiado** se envian con un patron *best-effort*: si el mailer falla, el flujo de negocio (usuario creado / password actualizado) ya se completo, asi que solo se loguea la excepcion y el usuario igual ve el mensaje de exito. En cambio los emails de **reset** y **login code** son criticos para el flujo: si fallan, se devuelve un error al usuario para que pueda reintentar.
 
 Para **desarrollo sin SMTP**, se puede setear `MAIL_SUPPRESS_SEND=true` en el `.env`: Flask-Mail va a renderizar los emails y loguearlos pero no los entrega.
 

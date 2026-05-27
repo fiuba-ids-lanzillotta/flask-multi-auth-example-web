@@ -54,6 +54,32 @@ def enviar_password_reset(usuario: dict, token: str, expira_en: str) -> None:
     )
 
 
+def enviar_bienvenida(usuario: dict) -> None:
+    """Manda el email de bienvenida tras un registro exitoso."""
+    _enviar(
+        asunto='¡Bienvenido a Multi Auth!',
+        destinatario=usuario['email'],
+        template_base='welcome',
+        contexto={
+            'usuario':   usuario,
+            'login_url': f"{PUBLIC_URL}/login",
+        },
+    )
+
+
+def enviar_password_cambiado(usuario: dict) -> None:
+    """Manda el aviso de que el password fue cambiado con exito."""
+    _enviar(
+        asunto='Tu contraseña fue actualizada',
+        destinatario=usuario['email'],
+        template_base='password_changed',
+        contexto={
+            'usuario':   usuario,
+            'login_url': f"{PUBLIC_URL}/login",
+        },
+    )
+
+
 def enviar_login_code(usuario: dict, codigo: str, expira_en: str) -> None:
     """Manda el email con el codigo numerico de un solo uso."""
     _enviar(

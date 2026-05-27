@@ -121,6 +121,13 @@ def register():
         resultado = api.registrar(email, nombre, password, recaptcha_token=_captcha_token())
 
         if resultado.get('ok'):
+            # Email de bienvenida: best-effort. Si falla, el usuario igual quedo
+            # creado, asi que no abortamos el flujo; solo logueamos.
+            try:
+                mailer.enviar_bienvenida(usuario=resultado['usuario'])
+            except Exception as e:
+                logger.exception(f'Error enviando email de bienvenida: {e}')
+
             flash('Usuario creado con éxito. Ya podés iniciar sesión.', 'success')
 
             return redirect(url_for('auth.login'))
@@ -204,6 +211,13 @@ def reset(token):
         resultado = api.confirmar_password_reset(token, password)
 
         if resultado.get('ok'):
+            # Aviso de cambio de password: best-effort. Si el mailer falla,
+            # el password ya quedo actualizado en la base, asi que solo logueamos.
+            try:
+                mailer.enviar_password_cambiado(usuario=resultado['usuario'])
+            except Exception as e:
+                logger.exception(f'Error enviando email de password cambiado: {e}')
+
             flash('Contraseña actualizada. Ya podés iniciar sesión con la nueva.', 'success')
 
             return redirect(url_for('auth.login'))

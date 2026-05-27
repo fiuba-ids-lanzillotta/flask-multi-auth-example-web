@@ -1,0 +1,14 @@
+Bienvenido, {{ usuario.nombre }}!
+
+Tu cuenta {{ usuario.email }} fue creada con exito.
+
+A partir de ahora podes iniciar sesion de dos formas:
+- Con tu email y la contrasena que elegiste.
+- Sin contrasena, pidiendo un codigo de un solo uso que te llega por email.
+
+Ingresa aca:
+{{ login_url }}
+
+Si no creaste vos esta cuenta, escribinos para que la demos de baja.
+
+-- Multi Auth Example
